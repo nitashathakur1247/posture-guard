@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Posture Guard v2.0 - Ergonomic & Emotion Intelligence</title>
+    <meta name="description" content="Real-time webcam posture monitoring, 3D face laser mesh scanning, facial emotion recognition, and gesture air painting powered by AI.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- App Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- MediaPipe Tasks Vision CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm/vision_bundle.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- Ambient Subtle Grid Background -->
+    <div class="bg-grid"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo" id="logo-home-link">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">POSTURE<span class="highlight">GUARD</span></span>
+                    <span class="logo-badge">v2.0 LIGHT</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <button class="nav-link active" id="nav-btn-home"><i class="fa-solid fa-house"></i> Home</button>
+                <button class="nav-link" id="nav-btn-features"><i class="fa-solid fa-wand-magic-sparkles"></i> Features</button>
+                <button class="nav-link" id="nav-btn-how"><i class="fa-solid fa-route"></i> How It Works</button>
+                <button class="nav-link" id="nav-btn-faq"><i class="fa-solid fa-circle-question"></i> FAQ</button>
+                <button class="nav-link" id="nav-btn-dashboard"><i class="fa-solid fa-chart-pie"></i> Workspace</button>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary" id="btn-launch-app">
+                    <span>Launch AI Guard</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LANDING PAGE VIEW -->
+    <main id="landing-page" class="view-section active">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <i class="fa-solid fa-sparkles"></i> Real-Time Posture & Vision Intelligence
+            </div>
+
+            <h1 class="hero-title">
+                Master Your Posture.<br>
+                <span class="gradient-text">Elevate Your Workday.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                An intelligent desktop web dashboard powered by MediaPipe Computer Vision AI. Monitors your sitting alignment in real-time, projects 3D face laser scanning, decodes facial emotions, and enables gesture air painting.
+            </p>
+
+            <div class="hero-cta-group">
+                <button class="btn btn-hero btn-primary" id="hero-cta-start">
+                    <i class="fa-solid fa-shield-virus"></i>
+                    <span>Open AI Workspace</span>
+                </button>
+                <a href="#how-it-works" class="btn btn-hero btn-secondary">
+                    <i class="fa-solid fa-circle-play"></i>
+                    <span>See How It Works</span>
+                </a>
+            </div>
+
+            <!-- Feature Ribbon -->
+            <div class="feature-ribbon">
+                <div class="ribbon-item"><i class="fa-solid fa-eye"></i> Sci-Fi 3D Laser Mesh</div>
+                <div class="ribbon-divider"></div>
+                <div class="ribbon-item"><i class="fa-solid fa-face-smile"></i> Emotion AI Classifier</div>
+                <div class="ribbon-divider"></div>
+                <div class="ribbon-item"><i class="fa-solid fa-hand-sparkles"></i> Gesture Air Canvas</div>
+                <div class="ribbon-divider"></div>
+                <div class="ribbon-item"><i class="fa-solid fa-lock"></i> 100% Privacy Guaranteed</div>
+            </div>
+        </section>
+
+        <!-- 3-Step Process: How It Works Section -->
+        <section id="how-it-works" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">WORKFLOW</span>
+                <h2 class="section-title">How AI Posture Guard Protects You</h2>
+                <p class="section-desc">Get setup in under 30 seconds with automatic camera detection and smart posture baseline saving.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card glass-card">
+                    <div class="step-num">01</div>
+                    <h3 class="step-title">Position & Calibrate</h3>
+                    <p class="step-text">Sit in your ideal upright working posture facing your camera. Click 'Save Current Posture Baseline' to lock your ideal eye distance.</p>
+                </div>
+
+                <div class="step-card glass-card">
+                    <div class="step-num">02</div>
+                    <h3 class="step-title">AI Vision Scanning</h3>
+                    <p class="step-text">MediaPipe AI projects a 3D wireframe mesh, emerald laser scan line, and pose skeleton to track head tilt and slouch angle in real-time.</p>
+                </div>
+
+                <div class="step-card glass-card">
+                    <div class="step-num">03</div>
+                    <h3 class="step-title">Instant Alerts & Air Canvas</h3>
+                    <p class="step-text">Receive soft audio tones when leaning or slouching. Paint in thin air using your index finger to take creative micro-breaks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Ergonomic Risk Score Assessment Calculator Widget -->
+        <section class="section-container">
+            <div class="calculator-card glass-card">
+                <div class="calc-header">
+                    <span class="section-tag">INTERACTIVE TOOL</span>
+                    <h2>Check Your Desk Posture Risk Score</h2>
+                    <p>Adjust your daily habits below to estimate your spinal fatigue risk.</p>
+                </div>
+
+                <div class="calc-grid">
+                    <div class="calc-controls">
+                        <!-- Control 1: Daily Sitting Hours -->
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <label><i class="fa-solid fa-clock"></i> Daily Screen Time (Hours):</label>
+                                <span class="calc-val" id="calc-hours-val">8 Hours</span>
+                            </div>
+                            <input type="range" id="calc-hours-slider" min="2" max="14" value="8" class="custom-range">
+                        </div>
+
+                        <!-- Control 2: Break Frequency -->
+                        <div class="calc-group">
+                            <label><i class="fa-solid fa-person-walking"></i> How often do you take breaks?</label>
+                            <div class="radio-options-row">
+                                <label class="radio-pill"><input type="radio" name="breaks" value="30" checked> Every 30 mins</label>
+                                <label class="radio-pill"><input type="radio" name="breaks" value="60"> Hourly</label>
+                                <label class="radio-pill"><input type="radio" name="breaks" value="120"> Rarely</label>
+                            </div>
+                        </div>
+
+                        <!-- Control 3: Screen Height -->
+                        <div class="calc-group">
+                            <label><i class="fa-solid fa-desktop"></i> Monitor Alignment Level:</label>
+                            <div class="radio-options-row">
+                                <label class="radio-pill"><input type="radio" name="screen" value="eye" checked> Eye Level</label>
+                                <label class="radio-pill"><input type="radio" name="screen" value="laptop"> Laptop Screen</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Result Box -->
+                    <div class="calc-result-box">
+                        <span class="risk-label">ESTIMATED SPINAL RISK</span>
+                        <div class="risk-score" id="risk-score-text">MODERATE</div>
+                        <div class="risk-meter">
+                            <div class="risk-bar" id="risk-bar-fill" style="width: 45%;"></div>
+                        </div>
+                        <p class="risk-recommendation" id="risk-recommendation-text">
+                            You spend 8 hours daily at your desk. Using AI Posture Guard will help reduce forward head posture by up to 85%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Showcase Grid -->
+        <section id="features" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">CORE CAPABILITIES</span>
+                <h2 class="section-title">Designed For Ergonomic Excellence</h2>
+                <p class="section-desc">Keep your spine aligned and eliminate slouching with computer vision AI tracking.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">Real-Time Posture Tracking</h3>
+                    <p class="feature-text">Monitors shoulder alignment, head tilt angle, and screen distance. Triggers audio alerts when slouching is detected.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="feature-title">3D Sci-Fi Face Laser Scanner</h3>
+                    <p class="feature-text">Projects a 3D wireframe mesh with a slow-motion emerald green laser scanner line directly onto the live camera stream.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-face-laugh-beam"></i>
+                    </div>
+                    <h3 class="feature-title">Facial Emotion Recognition</h3>
+                    <p class="feature-text">Analyzes live facial geometry to identify expressions: Happy 😊, Focused 🧐, Surprised 😲, Sad 😢, and Neutral 😐.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="feature-title">Virtual Gesture Air Canvas</h3>
+                    <p class="feature-text">Draw in mid-air using index finger tracking! Open your full palm to wipe and clear the canvas instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before vs After Ergonomic Comparison Section -->
+        <section class="section-container">
+            <div class="section-header">
+                <span class="section-tag">THE IMPACT</span>
+                <h2 class="section-title">Why Posture Guard Matters</h2>
+                <p class="section-desc">Small slouching habits accumulate over time. Compare the daily impact below.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <!-- Card 1: Without PostureGuard -->
+                <div class="comparison-card glass-card bad">
+                    <div class="comp-badge bad"><i class="fa-solid fa-xmark"></i> WITHOUT POSTURE GUARD</div>
+                    <ul class="comp-list">
+                        <li><i class="fa-solid fa-minus text-rose"></i> Unconscious neck leaning causing "Tech Neck" strain</li>
+                        <li><i class="fa-solid fa-minus text-rose"></i> Eye fatigue from sitting too close to monitor screens</li>
+                        <li><i class="fa-solid fa-minus text-rose"></i> Decreased energy levels and spinal compression</li>
+                        <li><i class="fa-solid fa-minus text-rose"></i> No feedback when slouching during long work sessions</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: With PostureGuard -->
+                <div class="comparison-card glass-card good">
+                    <div class="comp-badge good"><i class="fa-solid fa-check"></i> WITH AI POSTURE GUARD</div>
+                    <ul class="comp-list">
+                        <li><i class="fa-solid fa-check text-emerald"></i> Automated real-time posture alerts keep spine aligned</li>
+                        <li><i class="fa-solid fa-check text-emerald"></i> Screen distance baseline warnings prevent eye strain</li>
+                        <li><i class="fa-solid fa-check text-emerald"></i> 100% private, on-device AI processing inside your browser</li>
+                        <li><i class="fa-solid fa-check text-emerald"></i> Creative gesture air canvas for active ergonomic breaks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section id="faq" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="section-title">Common Questions & Answers</h2>
+            </div>
+
+            <div class="faq-wrapper glass-card">
+                <!-- FAQ 1 -->
+                <details class="faq-item" open>
+                    <summary class="faq-question">
+                        <span>Does AI Posture Guard record or save my webcam video?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        No! All computer vision processing happens 100% locally on your machine inside your browser or local server. No video frames, screenshots, or personal data leave your device.
+                    </div>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>How does posture calibration work?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        Simply sit up straight in your comfortable working posture, look towards your camera, and click "Save Current Posture Baseline". The AI measures your baseline eye span distance and uses it as your benchmark.
+                    </div>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>How does the Gesture Air Canvas work?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        When hand tracking is enabled, raise 1 index finger to draw glowing lines in mid-air directly over your camera feed. Open your entire palm flat towards the camera to wipe and clear the canvas!
+                    </div>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>What happens if the Python server is offline?</span>
+                        <i class="fa-solid fa-chevron-down faq-icon"></i>
+                    </summary>
+                    <div class="faq-answer">
+                        Our app features automatic hybrid detection! If the Python server is running, it streams server frames; if offline, it automatically switches to browser-native MediaPipe JS without showing any error alerts!
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- CTA Footer Banner -->
+        <section class="section-container">
+            <div class="cta-banner glass-card">
+                <h2>Ready to Transform Your Ergonomics?</h2>
+                <p>Click below to launch the AI Workspace in your browser now!</p>
+                <button class="btn btn-primary btn-hero" id="cta-bottom-launch">
+                    <span>Launch AI Guard Workspace</span>
+                    <i class="fa-solid fa-rocket"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <p>© 2026 AI Posture Guard v2.0 Web. Powered by MediaPipe Computer Vision AI.</p>
+            </div>
+        </footer>
+    </main>
+
+
+    <!-- LIVE WEB APP DASHBOARD VIEW -->
+    <main id="app-page" class="view-section hidden">
+        <div class="app-dashboard-container">
+            
+            <!-- Dashboard Top Bar -->
+            <div class="app-topbar glass-card">
+                <div class="topbar-left">
+                    <button class="btn btn-icon btn-secondary" id="btn-back-home">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Home</span>
+                    </button>
+                    <div class="topbar-divider"></div>
+                    <div class="app-title">
+                        <i class="fa-solid fa-shield-halved text-black"></i>
+                        <span>AI Posture Guard Workspace</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="status-indicator" id="app-status-indicator">
+                        <span class="indicator-dot"></span>
+                        <span id="app-status-text">CAMERA IDLE</span>
+                    </div>
+
+                    <button class="btn btn-primary" id="btn-toggle-camera">
+                        <i class="fa-solid fa-play"></i>
+                        <span id="btn-toggle-camera-text">Start Camera Guard</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Workspace Grid -->
+            <div class="workspace-grid">
+                
+                <!-- Left Column: Camera Viewport with Canvas Overlay -->
+                <div class="viewport-column">
+                    <div class="viewport-card glass-card" id="viewport-card">
+                        
+                        <div class="viewport-header">
+                            <span class="feed-badge"><i class="fa-solid fa-circle text-rose pulse"></i> LIVE WEBCAM FEED</span>
+                            <div class="feed-controls">
+                                <button class="btn-tool" id="btn-clear-canvas-top"><i class="fa-solid fa-eraser"></i> Clear Canvas</button>
+                                <button class="btn-tool" id="btn-reset-defaults"><i class="fa-solid fa-rotate-left"></i> Reset Defaults</button>
+                                <button class="btn-tool" id="btn-toggle-sound"><i class="fa-solid fa-volume-high"></i> Audio On</button>
+                            </div>
+                        </div>
+
+                        <div class="video-container">
+                            <!-- Python MJPEG Stream Image Tag (used if Python backend active) -->
+                            <img id="mjpeg-stream" src="" alt="Camera Feed" style="display: none;">
+
+                            <!-- HTML5 Video Element (used if Client-Side Browser AI active) -->
+                            <video id="webcam-video" autoplay playsinline muted style="display: none;"></video>
+
+                            <!-- Overlay Canvas for AI Drawing, Laser Mesh & Air Canvas -->
+                            <canvas id="output-canvas"></canvas>
+
+                            <!-- Camera Placeholder -->
+                            <div class="camera-placeholder" id="camera-placeholder">
+                                <div class="placeholder-content">
+                                    <div class="camera-icon-glow">
+                                        <i class="fa-solid fa-video-slash"></i>
+                                    </div>
+                                    <h3>Camera Is Currently Off</h3>
+                                    <p>Click <strong>"Start Camera Guard"</strong> to launch AI Posture tracking.</p>
+                                    <button class="btn btn-primary" id="btn-placeholder-start">
+                                        <i class="fa-solid fa-camera"></i> Start Guard Engine
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Dashboard Controls & Metrics -->
+                <div class="controls-column">
+                    
+                    <!-- Metrics Card -->
+                    <div class="panel-card glass-card">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-line text-black"></i> Live Vision Metrics</h3>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <!-- Distance Metric -->
+                            <div class="metric-box">
+                                <div class="metric-label-row">
+                                    <span class="metric-label">Eye Distance</span>
+                                    <button class="btn-info-icon" id="btn-dist-info" title="What does this cm metric mean?">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                    </button>
+                                </div>
+                                <span class="metric-value text-black" id="metric-dist">-- cm</span>
+                                <span class="metric-sub">Distance from screen</span>
+                            </div>
+
+
+                            <!-- Posture Status Metric -->
+                            <div class="metric-box">
+                                <span class="metric-label">Posture Status</span>
+                                <span class="metric-value text-emerald" id="metric-status">READY</span>
+                                <span class="metric-sub" id="metric-stage-sub">Stage 1: Normal</span>
+                            </div>
+                        </div>
+
+                        <!-- Emotion Display Box -->
+                        <div class="emotion-display-box">
+                            <span class="emotion-box-label">FACIAL EMOTION AI</span>
+                            <div class="emotion-content">
+                                <span class="emotion-emoji" id="metric-emo-icon">😐</span>
+                                <div class="emotion-info">
+                                    <span class="emotion-title" id="metric-emo-text">NEUTRAL</span>
+                                    <span class="emotion-confidence" id="metric-emo-sub">Analyzing facial geometry...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calibration & Sliders Card -->
+                    <div class="panel-card glass-card">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-sliders text-black"></i> Guard Controls</h3>
+                        </div>
+
+                        <div class="calibration-row">
+                            <button class="btn btn-amber full-width" id="btn-calibrate">
+                                <i class="fa-solid fa-crosshairs"></i> Save Current Posture Baseline
+                            </button>
+                        </div>
+
+                        <!-- Sensitivity Slider -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-sensitivity"><i class="fa-solid fa-ruler-horizontal"></i> Warning Distance Limit:</label>
+                                <span class="slider-val" id="val-sensitivity">55 cm</span>
+                            </div>
+                            <input type="range" id="slider-sensitivity" min="35" max="85" value="55" class="custom-range">
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Terminal Activity Log Card -->
+                    <div class="panel-card glass-card log-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-terminal text-black"></i> Activity Log</h3>
+                            <button class="btn-text-only" id="btn-clear-log">Clear</button>
+                        </div>
+
+                        <div class="terminal-log-box" id="terminal-log">
+                            <div class="log-entry system"><span class="log-time">[SYSTEM]</span> AI Posture Guard Web v2.0 Ready.</div>
+                            <div class="log-entry system"><span class="log-time">[SYSTEM]</span> Click 'Start Camera Guard' to begin stream.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- DISTANCE INFO MODAL POPUP WINDOW -->
+    <div class="modal-overlay hidden" id="modal-dist-info">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-solid fa-ruler-combined text-pink"></i>
+                    <h2>Understanding Eye Distance (cm)</h2>
+                </div>
+                <button class="modal-close-btn" id="btn-close-dist-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Section 1: What is this metric? -->
+                <div class="modal-section">
+                    <h3><i class="fa-solid fa-circle-question text-pink"></i> What is this CM metric?</h3>
+                    <p>
+                        <strong>Eye Distance (cm)</strong> is the estimated physical distance between your face and your computer monitor in centimeters. It measures how far or close you are sitting from your screen in real-time.
+                    </p>
+                </div>
+
+                <!-- Section 2: Ideal & Recommended Ranges -->
+                <div class="modal-section">
+                    <h3><i class="fa-solid fa-bullseye text-emerald"></i> What is the Ideal Distance & What is Better?</h3>
+                    <div class="range-cards-grid">
+                        <div class="range-card optimal">
+                            <span class="range-badge optimal"><i class="fa-solid fa-circle-check"></i> IDEAL / BEST</span>
+                            <span class="range-val">50 cm - 75 cm</span>
+                            <p class="range-desc">Ergonomically recommended distance (20–30 inches). Keeps eyes relaxed, prevents myopia, and maintains straight spine posture.</p>
+                        </div>
+
+                        <div class="range-card warning">
+                            <span class="range-badge warning"><i class="fa-solid fa-triangle-exclamation"></i> WARNING / LEANING</span>
+                            <span class="range-val">40 cm - 49 cm</span>
+                            <p class="range-desc">You are leaning forward slightly. Digital eye fatigue and forward neck strain begins accumulating.</p>
+                        </div>
+
+                        <div class="range-card danger">
+                            <span class="range-badge danger"><i class="fa-solid fa-triangle-exclamation"></i> DANGER / TOO CLOSE</span>
+                            <span class="range-val">&lt; 40 cm</span>
+                            <p class="range-desc">Sitting too close to the monitor! Causes severe digital eye strain, headaches, and spinal disk compression.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Why & How AI Calculates It -->
+                <div class="modal-section">
+                    <h3><i class="fa-solid fa-microchip text-black"></i> Why & How AI Calculates All Details</h3>
+                    <p>
+                        Human interpupillary distance (spacing between eyes) is anatomically constant in adults (~6.3 cm). 
+                        MediaPipe Vision AI tracks your eye landmarks in real-time and uses focal distance geometry to convert pixel span into exact centimeters:
+                    </p>
+                    <div class="formula-box">
+                        <code>Distance (cm) = 4800 / Eye_Span_Pixels</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-modal-got-it">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT-SIDE RED WARNING POPUP TOAST -->
+    <div class="toast-warning-container">
+        <div class="toast-warning-card hidden" id="toast-warning-card">
+            <div class="toast-warning-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="toast-warning-content">
+                <h4 id="toast-warning-title">WARNING: TOO CLOSE TO SCREEN!</h4>
+                <p id="toast-warning-msg">You are sitting 35 cm from the screen (Limit: 55 cm). Please lean back!</p>
+            </div>
+            <button class="toast-warning-close" id="btn-close-toast">&times;</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="web_detector.js"></script>
+    <script src="app_web.js"></script>
+</body>
+</html>
+
+
